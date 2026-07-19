@@ -1,0 +1,100 @@
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-media">
+    <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?w=1600&q=80" alt="Restaurante Maison Dorée" class="hero-img">
+    <div class="hero-overlay"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span>✦ Madrid, España</span>
+    </div>
+    <h1 class="hero-title">
+      Una experiencia<br>
+      <em>gastronómica</em><br>
+      inolvidable
+    </h1>
+    <p class="hero-subtitle">Alta cocina mediterránea de autor. Ingredientes de proximidad, técnica contemporánea y una hospitalidad que invita a quedarse.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" (click)="irAReservas()">Reservar mesa →</button>
+      <a routerLink="/carta" class="btn-outline">Ver la carta</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Descubrir</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT STRIP -->
+<section class="about-strip">
+  <div class="strip-inner">
+    <div class="strip-item">
+      <span class="strip-num">2014</span>
+      <span class="strip-label">Desde</span>
+    </div>
+    <div class="strip-divider"></div>
+    <div class="strip-item">
+      <span class="strip-num">1 ✦</span>
+      <span class="strip-label">Estrella Michelin</span>
+    </div>
+    <div class="strip-divider"></div>
+    <div class="strip-item">
+      <span class="strip-num">48</span>
+      <span class="strip-label">Plazas</span>
+    </div>
+    <div class="strip-divider"></div>
+    <div class="strip-item">
+      <span class="strip-num">+250</span>
+      <span class="strip-label">Referencias de vino</span>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="servicios" id="servicios">
+  <div class="section-container">
+    <div class="section-header">
+      <p class="section-label">Lo que ofrecemos</p>
+      <h2 class="section-title">Nuestros <em>servicios</em></h2>
+      <p class="section-desc">Cada visita es una historia única. Adaptamos nuestra propuesta para que cada ocasión sea exactamente lo que imaginas.</p>
+    </div>
+    <div class="servicios-grid">
+      <div class="servicio-card" *ngFor="let s of servicios">
+        <div class="card-badge" *ngIf="s.tag">{{ s.tag }}</div>
+        <div class="card-icon">{{ s.icon }}</div>
+        <h3 class="card-title">{{ s.titulo }}</h3>
+        <p class="card-desc">{{ s.descripcion }}</p>
+        <div class="card-footer">
+          <span class="card-price">{{ s.precio }}</span>
+          <button class="card-cta" (click)="irAReservas()">Reservar →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section class="galeria">
+  <div class="section-container">
+    <div class="section-header">
+      <p class="section-label">Galería</p>
+      <h2 class="section-title">El <em>ambiente</em></h2>
+    </div>
+    <div class="galeria-grid">
+      <div class="galeria-item" *ngFor="let img of galeria; let i = index" [class]="'item-' + (i+1)">
+        <img [src]="img.url" [alt]="img.alt" loading="lazy">
+        <div class="galeria-overlay"><span>{{ img.alt }}</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA SECTION -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <p class="section-label">¿Nos acompañas?</p>
+    <h2 class="section-title">Haz tu <em>reserva</em> ahora</h2>
+    <p class="cta-desc">Mesas disponibles de lunes a domingo. Te confirmamos en menos de 24h.</p>
+    <button class="btn-primary cta-btn" (click)="irAReservas()">Agendar mi mesa →</button>
+  </div>
+</section>

@@ -1,0 +1,72 @@
+<div class="carta-page">
+  <div class="carta-hero">
+    <div class="carta-hero-bg">
+      <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?w=1600&q=80" alt="Carta">
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="carta-hero-content">
+      <p class="section-label">Maison Dorée</p>
+      <h1 class="section-title">Nuestra <em>carta</em></h1>
+      <p class="carta-subtitle">Productos de temporada, técnica contemporánea, sabores auténticos.</p>
+    </div>
+  </div>
+
+  <div class="carta-body">
+    <div class="carta-notice">
+      <span>⚠️</span>
+      <p>Si tienes alguna alergia o intolerancia alimentaria, por favor comunícalo al personal antes de pedir. Los precios incluyen IVA.</p>
+    </div>
+
+    <div class="tabs-container">
+      <div class="tabs">
+        <button
+          *ngFor="let cat of categorias"
+          class="tab"
+          [class.active]="categoriaActiva === cat.id"
+          (click)="setCategoria(cat.id)">
+          <span class="tab-icon">{{ cat.icon }}</span>
+          <span class="tab-label">{{ cat.titulo }}</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="platos-section">
+      <div class="platos-header">
+        <h2>{{ categoriaActivaData.titulo }}</h2>
+        <span class="platos-count">{{ categoriaActivaData.platos.length }} platos</span>
+      </div>
+      <div class="platos-grid">
+        <div class="plato-card" *ngFor="let plato of categoriaActivaData.platos">
+          <div class="plato-top">
+            <div class="plato-info">
+              <div class="plato-nombre-row">
+                <h3 class="plato-nombre">{{ plato.nombre }}</h3>
+                <span class="plato-tag" *ngIf="plato.tag">{{ plato.tag }}</span>
+              </div>
+              <p class="plato-desc">{{ plato.descripcion }}</p>
+              <p class="plato-alergenos" *ngIf="plato.alergenos">
+                <span class="alergenos-label">Alérgenos:</span> {{ plato.alergenos }}
+              </p>
+            </div>
+            <span class="plato-precio">€{{ plato.precio }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-degustacion-banner">
+      <div class="banner-content">
+        <div>
+          <p class="section-label">Nuestra propuesta especial</p>
+          <h3>Menú Degustación</h3>
+          <p>7 pases elaborados por el chef. Experiencia completa con maridaje opcional de vinos naturales y de pequeños productores.</p>
+        </div>
+        <div class="banner-price-block">
+          <span class="banner-price">€95</span>
+          <span class="banner-price-note">por persona<br><small>+ €45 con maridaje</small></span>
+          <a routerLink="/reservas" class="btn-primary">Reservar →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

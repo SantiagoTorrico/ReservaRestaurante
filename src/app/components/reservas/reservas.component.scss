@@ -1,0 +1,148 @@
+.reservas-page { min-height: 100vh; }
+
+.reservas-hero {
+  position: relative;
+  height: 380px;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 40px 56px;
+  overflow: hidden;
+}
+.hero-bg { position: absolute; inset: 0; }
+.hero-bg img { width: 100%; height: 100%; object-fit: cover; }
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(14,12,10,0.96) 0%, rgba(14,12,10,0.6) 60%, transparent 100%);
+}
+.hero-content {
+  position: relative; z-index: 2;
+  max-width: 1280px; width: 100%; margin: 0 auto;
+}
+.hero-sub { color: var(--color-text-muted); font-size: 0.95rem; margin-top: 12px; }
+
+.reservas-body { max-width: 1100px; margin: 0 auto; padding: 56px 40px 80px; }
+.reservas-grid {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 40px;
+  align-items: start;
+}
+
+.form-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 48px;
+}
+.form-card-title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 400;
+  margin-bottom: 8px;
+}
+.form-card-sub { color: var(--color-text-muted); font-size: 0.875rem; margin-bottom: 36px; line-height: 1.6; }
+
+.form-row { width: 100%; }
+.form-row.two-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.form-error { display: block; font-size: 0.75rem; color: #f87171; margin-top: 4px; }
+.optional { color: var(--color-text-dim); font-weight: 400; text-transform: none; letter-spacing: 0; font-size: 0.8rem; }
+
+.personas-control {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  width: 160px;
+}
+.personas-btn {
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-text);
+  width: 44px; height: 46px;
+  font-size: 1.2rem;
+  font-weight: 300;
+  transition: var(--transition);
+  flex-shrink: 0;
+}
+.personas-btn:first-child { border-radius: var(--radius-sm) 0 0 var(--radius-sm); border-right: none; }
+.personas-btn:last-child { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; border-left: none; }
+.personas-btn:hover:not(:disabled) { background: var(--color-gold); color: var(--color-bg); }
+.personas-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+.personas-control input {
+  border-radius: 0 !important;
+  border-left: none !important;
+  border-right: none !important;
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+.personas-note { display: block; font-size: 0.75rem; color: var(--color-text-dim); margin-top: 8px; }
+
+.btn-submit {
+  width: 100%;
+  background: var(--color-gold);
+  color: var(--color-bg);
+  padding: 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-gold);
+  transition: var(--transition);
+  margin-top: 8px;
+}
+.btn-submit:hover:not(:disabled) {
+  background: transparent;
+  color: var(--color-gold);
+  box-shadow: 0 8px 24px rgba(201,169,110,0.2);
+}
+.btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* SIDEBAR */
+.info-sidebar { display: flex; flex-direction: column; gap: 16px; }
+.info-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  padding: 24px;
+}
+.info-card.highlight { border-color: var(--color-border); background: var(--color-gold-muted); }
+.info-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 500;
+  margin-bottom: 12px;
+  color: var(--color-text);
+}
+.info-card p { color: var(--color-text-muted); font-size: 0.875rem; line-height: 1.7; }
+.info-card ul { list-style: none; }
+.info-card ul li {
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  padding: 4px 0;
+  padding-left: 16px;
+  position: relative;
+}
+.info-card ul li::before { content: '→'; position: absolute; left: 0; color: var(--color-gold); font-size: 0.75rem; }
+
+.horario-list { display: flex; flex-direction: column; gap: 4px; }
+.horario-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  padding: 4px 0;
+}
+.horario-item.note span { color: var(--color-text-dim); font-size: 0.78rem; font-style: italic; }
+
+@media (max-width: 900px) {
+  .reservas-grid { grid-template-columns: 1fr; }
+  .info-sidebar { order: -1; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+}
+@media (max-width: 600px) {
+  .reservas-hero { padding: 0 24px 40px; height: 320px; }
+  .reservas-body { padding: 32px 24px 60px; }
+  .form-card { padding: 28px 24px; }
+  .form-row.two-cols { grid-template-columns: 1fr; }
+  .info-sidebar { grid-template-columns: 1fr; }
+}

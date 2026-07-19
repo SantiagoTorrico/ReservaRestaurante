@@ -1,0 +1,116 @@
+<div class="reservas-page">
+  <div class="reservas-hero">
+    <div class="hero-bg">
+      <img src="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=1600&q=80" alt="Reservas">
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <p class="section-label">Maison Dorée</p>
+      <h1 class="section-title">Reserva tu <em>mesa</em></h1>
+      <p class="hero-sub">Sin necesidad de registrarte. Solo déjanos tu información de contacto.</p>
+    </div>
+  </div>
+
+  <div class="reservas-body">
+    <div class="reservas-grid">
+
+      <!-- FORM -->
+      <div class="form-card">
+        <h2 class="form-card-title">Nueva reserva</h2>
+        <p class="form-card-sub">Completa el formulario y recibirás confirmación en tu correo en menos de 24 horas.</p>
+
+        <form [formGroup]="form" (ngSubmit)="enviarReserva()">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nombre">Nombre completo *</label>
+              <input id="nombre" type="text" formControlName="nombre" placeholder="Tu nombre completo">
+              <span class="form-error" *ngIf="f['nombre'].touched && f['nombre'].errors?.['required']">El nombre es obligatorio</span>
+              <span class="form-error" *ngIf="f['nombre'].touched && f['nombre'].errors?.['minlength']">Mínimo 3 caracteres</span>
+            </div>
+          </div>
+
+          <div class="form-row two-cols">
+            <div class="form-group">
+              <label for="email">Correo electrónico <span class="optional">(opcional)</span></label>
+              <input id="email" type="email" formControlName="email" placeholder="tu@correo.com">
+              <span class="form-error" *ngIf="f['email'].touched && f['email'].errors?.['email']">Email inválido</span>
+            </div>
+            <div class="form-group">
+              <label for="telefono">Teléfono *</label>
+              <input id="telefono" type="tel" formControlName="telefono" placeholder="+34 600 000 000">
+              <span class="form-error" *ngIf="f['telefono'].touched && f['telefono'].errors">Teléfono inválido</span>
+            </div>
+          </div>
+
+          <div class="form-row two-cols">
+            <div class="form-group">
+              <label for="fecha">Fecha de la visita *</label>
+              <input id="fecha" type="date" formControlName="fecha" [min]="minFecha">
+              <span class="form-error" *ngIf="f['fecha'].touched && f['fecha'].errors?.['required']">Selecciona una fecha</span>
+            </div>
+            <div class="form-group">
+              <label for="hora">Hora *</label>
+              <select id="hora" formControlName="hora">
+                <option value="">Selecciona hora</option>
+                <option *ngFor="let h of horas" [value]="h">{{ h }}</option>
+              </select>
+              <span class="form-error" *ngIf="f['hora'].touched && f['hora'].errors?.['required']">Selecciona una hora</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="personas">Número de comensales *</label>
+            <div class="personas-control">
+              <button type="button" class="personas-btn" (click)="f['personas'].setValue(f['personas'].value - 1)" [disabled]="f['personas'].value <= 1">−</button>
+              <input id="personas" type="number" formControlName="personas" min="1" max="12" readonly>
+              <button type="button" class="personas-btn" (click)="f['personas'].setValue(f['personas'].value + 1)" [disabled]="f['personas'].value >= 12">+</button>
+            </div>
+            <span class="personas-note">Para grupos de más de 12 personas, contáctanos directamente.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="notas">Notas especiales <span class="optional">(opcional)</span></label>
+            <textarea id="notas" formControlName="notas" rows="3" placeholder="Alergias, celebraciones especiales, peticiones de mesa..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-submit" [disabled]="enviando">
+            <span *ngIf="!enviando">Confirmar reserva →</span>
+            <span *ngIf="enviando">Enviando...</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- INFO SIDEBAR -->
+      <div class="info-sidebar">
+        <div class="info-card">
+          <h3>📍 Dónde estamos</h3>
+          <p>Calle Gran Vía 45<br>28013 Madrid, España</p>
+        </div>
+        <div class="info-card">
+          <h3>🕐 Horarios</h3>
+          <div class="horario-list">
+            <div class="horario-item"><span>Almuerzo</span><span>13:00 – 16:00</span></div>
+            <div class="horario-item"><span>Cena</span><span>20:00 – 23:30</span></div>
+            <div class="horario-item note"><span>Sábado y domingo cena hasta las 00:00</span></div>
+          </div>
+        </div>
+        <div class="info-card">
+          <h3>📞 Contacto directo</h3>
+          <p>+34 91 234 56 78</p>
+          <p>hola&#64;maisondoree.es</p>
+        </div>
+        <div class="info-card highlight">
+          <h3>✦ Política de reservas</h3>
+          <ul>
+            <li>Confirmación en menos de 24h</li>
+            <li>Cancelación gratuita hasta 24h antes</li>
+            <li>Mesas reservadas 15 min</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" [class]="toast!.tipo" *ngIf="toast">{{ toast!.msg }}</div>
+</div>

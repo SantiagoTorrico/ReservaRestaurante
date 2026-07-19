@@ -1,0 +1,22 @@
+<nav class="navbar" [class.scrolled]="scrolled">
+  <div class="nav-inner">
+    <a routerLink="/" class="logo" (click)="closeMenu()">
+      <span class="logo-text">Maison Dorée</span>
+    </a>
+
+    <ul class="nav-links" [class.open]="menuOpen">
+      <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" (click)="closeMenu()">Inicio</a></li>
+      <li><a routerLink="/carta" routerLinkActive="active" (click)="closeMenu()">Carta</a></li>
+      <li><a routerLink="/reservas" routerLinkActive="active" (click)="closeMenu()">Reservas</a></li>
+      <li *ngIf="isAdmin"><a routerLink="/admin" routerLinkActive="active" (click)="closeMenu()">Admin</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button *ngIf="isAdmin" (click)="logout()" class="btn-logout">Cerrar sesión</button>
+      <a routerLink="/reservas" class="btn-reservar" (click)="closeMenu()">Reservar mesa</a>
+      <button class="hamburger" (click)="toggleMenu()" [class.active]="menuOpen" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
